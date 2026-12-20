@@ -1,6 +1,5 @@
 pipeline {
     agent any
-
     stages {
         stage('Checkout Source Code') {
             steps {
@@ -8,14 +7,12 @@ pipeline {
                 checkout scm
             }
         }
-
         stage('Build & Execute Script') {
             steps {
                 echo 'Running first.py...'
-                bat 'python first.py'
+                bat '"C:\\Users\\chirag\\AppData\\Local\\Python\\bin\\python.exe" first.py'
             }
         }
-
         stage('Code Stability Check') {
             steps {
                 echo 'Verifying pipeline execution...'
@@ -23,7 +20,6 @@ pipeline {
             }
         }
     }
-
     post {
         success {
             echo 'SUCCESS: CI Pipeline completed successfully!'
